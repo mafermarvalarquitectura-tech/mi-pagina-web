@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio de Arquitectura | Minimalista</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#111111',
+                        'secondary-dark': '#222222',
+                        'text-light': '#D4D4D4',
+                        'accent-gray': '#666666',
+                    },
+                    fontFamily: {
+                   // Establece Century Gothic como la fuente por defecto
+                        sans: ['Century Gothic', 'Futura', 'sans-serif'],
+                        // Agrega una nueva familia específica para títulos
+                        heading: ['League Gothic', 'Impact', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para el fondo negro y transiciones */
+        body {
+            background-color: #000000;
+            color: #D4D4D4;
+           /* NUEVO: Aplica League Gothic a todos los elementos de título */
+        h1, h2, h3, h4, .uppercase.font-bold, .tracking-widest {
+            font-family: 'League Gothic', sans-serif;
+            /* League Gothic es por naturaleza MAYÚSCULAS, pero aseguramos: */
+            text-transform: uppercase;
+            /* La hacemos un poco menos pesada para compensar su audacia */
+            font-weight: 400;
+            transition: background-color 0.3s ease;}
+        }
+
+        /* Ocultar secciones por defecto y animar la entrada */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Estilo para el hover de los enlaces de la barra de navegación */
+        .nav-link:hover {
+            color: white;
+            transition: color 0.2s ease;
+        }
+/* NUEVO: Estilo para la imagen circular del arquitecto en el Home */
+.architect-profile-circle {
+    border: 3px solid #666666; /* Borde sutil */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4); /* Sombra suave */
+}
+        /* Estilo para la imagen de la portada full-screen */
+        #home-image-container {
+            height: 80vh; /* Ocupa la mayor parte de la pantalla */
+            background-size: cover;
+            background-position: center;
+            /* Placeholder de imagen de render minimalista */
+            background-image: url(./mostrador_style_transfer01.png);
+        }
+            
+        /* Estilo para la galería de proyectos */
+        .project-card {
+            aspect-ratio: 1 / 1;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            filter: grayscale(100%); /* Efecto escala de grises */
+        }
+
+        .project-card:hover {
+            transform: scale(1.03);
+            filter: grayscale(0%); /* Color al pasar el ratón */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* NUEVO: Estilo para las imágenes de la sección de servicios */
+        .service-image-placeholder {
+            height: 300px; /* Altura fija para visualización */
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.8); /* Oscurecer ligeramente para el tema oscuro */
+            transition: filter 0.3s ease;
+            aspect-ratio: 3 / 2; /* Relación de aspecto horizontal */
+        }
+
+        /* NUEVO: Aclarar imagen al hacer hover sobre el contenedor principal */
+        .group:hover .service-image-placeholder {
+            filter: brightness(1);
+        }
+        /* NUEVO: Estilo para el logo en la barra de navegación */
+.header-logo {
+    height: 100px; /* Define la altura del logo. Ajusta este valor si es necesario. */
+    width: auto;
+    filter: invert(1); /* Opcional: Si tu logo es negro y el fondo es oscuro (black), 'invert' lo hará blanco/claro. */
+    
+
+}
+  /* NUEVO: Estilo para la imagen destacada del Blog */
+.blog-featured-image {
+    height: 450px; /* Altura de la imagen destacada */
+    width: 100%;
+    margin-bottom: 20px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 4px;
+    filter: brightness(0.9); /* Oscurecer ligeramente para el texto */
+    transition: filter 0.3s ease;
+}
+
+.blog-article-card:hover .blog-featured-image {
+    filter: brightness(1); /* Aclara en hover */
+}
+  </style>
+</head>
+<body>
+
+    <div class="min-h-screen">
+
+        <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-sm shadow-lg border-b border-gray-800">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center">
+                <a href="#home" class="text-2xl font-bold tracking-widest uppercase text-white hover:text-accent-gray transition duration-300" onclick="showSection('home')">
+                    <img src="./LOGO MAFER ARQUITECTURA_Mesa de trabajo 1.png" alt="Logo Arq Maria Marval" class="header-logo">
+        </a>
+                </a>
+                
+                <div class="mt-4 sm:mt-0 flex flex-wrap justify-center space-x-4 sm:space-x-6">
+                    <a href="#about" class="nav-link text-text-light uppercase tracking-wider text-sm font-medium" onclick="showSection('about')">Sobre Mí</a>
+                    <a href="#projects" class="nav-link text-text-light uppercase tracking-wider text-sm font-medium" onclick="showSection('projects')">Proyectos</a>
+                    <a href="#services" class="nav-link text-text-light uppercase tracking-wider text-sm font-medium" onclick="showSection('services')">Servicios</a>
+                    <a href="#blog" class="nav-link text-text-light uppercase tracking-wider text-sm font-medium" onclick="showSection('blog')">Blog</a>
+                    <a href="#contact" class="nav-link text-text-light uppercase tracking-wider text-sm font-medium" onclick="showSection('contact')">Contacto</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="pt-20">
+
+            <section id="home" class="page-section active">
+                <div id="home-image-container" class="flex items-end p-8">
+                    </div>
+
+                <div class="max-w-4xl mx-auto py-20 px-4">
+                    <div class="flex flex-col md:flex-row gap-10 items-start">
+                        <h3 class="text-5xl font-extralight uppercase border-b border-accent-gray pb-2 mb-4 w-full md:w-1/3 text-white">
+                            Arquitecto Principal
+                        </h3>
+                       
+
+                        <div class="w-full md:w-1/3 flex justify-center mt-6 mb-10"> <img src="./fotoarqmafer.JPG" alt="Retrato de la arquitecta Isabel Gallardo" 
+                                 class="w-48 h-48 rounded-full object-cover architect-profile-circle">
+                        </div>
+                        
+                        <div class="w-full md:w-2/3">
+                            <p class="text-lg mb-6 leading-relaxed">
+                               Arq. Maria F. Marval fundó el estudio en 2010 con la misión de crear espacios que resuenan con el entorno y la experiencia humana. Su filosofía se centra en la pureza de la forma, la sostenibilidad y la integración de la luz natural como elemento compositivo. Cada proyecto es un diálogo entre el cliente, el lugar y la materia prima.
+                            </p>
+                            <p class="text-sm text-accent-gray">
+                                "La arquitectura es el arte de hacer visible lo necesario."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="page-section pt-10">
+                <div class="max-w-7xl mx-auto px-4 py-16">
+                    <h2 class="text-6xl font-light uppercase mb-12 border-b border-accent-gray pb-4">Sobre Mí</h2>
+                    
+                    <div class="flex flex-col md:flex-row gap-12 items-start">
+                        <div class="w-full md:w-1/3">
+                            <img src="./IMG_8550.JPG" alt="Retrato de la arquitecta Mafer Marval" class="w-full object-cover rounded-lg shadow-xl grayscale hover:grayscale-0 transition duration-500">
+                        </div>
+                        
+                        <div class="w-full md:w-2/3">
+                            <h3 class="text-4xl font-light text-white mb-6">Maria F. Marval Arq.</h3>
+                            <p class="text-lg mb-6 leading-relaxed">
+                                Arquitecta egresada con Mención Honorífica por la Universidad Santa María y actualmente establecida en Madrid. María F. Marval es una profesional que combina una sólida formación técnica con la creatividad, desarrollándose como arquitecta independiente especializada en el ciclo completo del proyecto, desde la conceptualización y el modelado BIM hasta la documentación técnica. 
+                            </p>
+                            <p class="mb-6 leading-relaxed text-accent-gray">
+                            Su enfoque se centra en traducir ideas en espacios funcionales que inspiran. Le apasiona unir la creatividad proyectual con herramientas tecnológicas avanzadas de visualización hiperrealista como Revit, Enscape y D5 Render. Cree firmemente en la innovación y en la integración de estrategias digitales modernas —reforzadas por su formación actual en Marketing Digital— para potenciar la arquitectura residencial y comercial.
+                            </p>
+                            <ul class="text-sm space-y-2 border-t border-b border-gray-800 py-4">
+                                <li>Especialización: Modelado BIM, Representación Hiperrealista y Diseño de espacios funcionales.</li>
+                                <li>Filosofía: Fusión de creatividad técnica, innovación digital y estética sostenible.</li>
+                                <li>Ubicación: Madrid, España.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="page-section pt-10">
+                <div class="max-w-7xl mx-auto px-4 py-16">
+                    <h2 class="text-6xl font-light uppercase mb-12 border-b border-accent-gray pb-4">Proyectos Destacados</h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        
+                        <div class="project-card bg-center bg-cover bg-[url('terraza2_style_transfer02.png')]" >
+                            <div class="p-6 h-full flex flex-col justify-end bg-black/50 hover:bg-black/20 transition duration-300 rounded-lg">
+                                <h4 class="text-xl font-semibold text-white">Residencia Est.</h4>
+                                <p class="text-sm text-text-light">Residencial | 2023</p>
+                            </div>
+                        </div>
+
+                        <div class="project-card bg-center bg-cover bg-[url('Gemini_Generated_Image_gdsj11gdsj11gdsj.png')]">
+                             <div class="p-6 h-full flex flex-col justify-end bg-black/50 hover:bg-black/20 transition duration-300 rounded-lg">
+                                 <h4 class="text-xl font-semibold text-white">Casa Aurora</h4>
+                                 <p class="text-sm text-text-light">Residencial | 2022</p>
+                             </div>
+                        </div>
+
+                        <div class="project-card bg-center bg-cover bg-[url('renderbaño1.png')]">
+                             <div class="p-6 h-full flex flex-col justify-end bg-black/50 hover:bg-black/20 transition duration-300 rounded-lg">
+                                 <h4 class="text-xl font-semibold text-white">Proyecto 5701</h4>
+                                 <p class="text-sm text-text-light">Residencial | 2021</p>
+                             </div>
+                        </div>
+
+                        <div class="project-card bg-center bg-cover bg-[url('rendertintanegra.png')]">
+                            <div class="p-6 h-full flex flex-col justify-end bg-black/50 hover:bg-black/20 transition duration-300 rounded-lg">
+                               <h4 class="text-xl font-semibold text-white">Tinta Negra Cafe</h4>
+                               <p class="text-sm text-text-light">Comercial | 2020</p>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="text-center mt-12">
+                        <a href="./Portafolio Arq. Maria Marval Junio 2025 - BP02.pdf" class="inline-block px-8 py-3 border border-accent-gray text-accent-gray hover:bg-accent-gray hover:text-black font-medium uppercase transition duration-300">
+                            Ver Portafolio Completo
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="services" class="page-section pt-10">
+                <div class="max-w-4xl mx-auto px-4 py-16">
+                    <h2 class="text-6xl font-light uppercase mb-12 border-b border-accent-gray pb-4">Nuestros Servicios</h2>
+                    
+                    <div class="space-y-12">
+                        
+                        <div class="group bg-secondary-dark p-4 rounded-lg">
+                            <div class="service-image-placeholder mb-6 rounded-md bg-[url('planoparaservicio.png')]" ></div>
+                            <div class="border-l-4 border-accent-gray pl-6">
+                                <h3 class="text-3xl font-light text-white mb-2">Diseño Arquitectónico Completo</h3>
+                                <p class="text-lg text-text-light mb-4">
+                                    Desde el estudio de viabilidad inicial hasta la entrega del proyecto de ejecución. Residencial, comercial e institucional. Nuestra especialidad es el diseño bioclimático e integrado en el paisaje.
+                                </p>
+                                <p class="text-sm text-gray-500">
+                                    (Fases: Concepto, Anteproyecto, Proyecto Básico, Proyecto de Ejecución.)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="group bg-secondary-dark p-4 rounded-lg">
+                            <div class="service-image-placeholder mb-6 rounded-md bg-[url('direcciondeobra.png')]" ></div>
+                            <div class="border-l-4 border-accent-gray pl-6">
+                                <h3 class="text-3xl font-light text-white mb-2">Dirección y Gestión de Obra</h3>
+                                <p class="text-lg text-text-light mb-4">
+                                    Supervisión técnica y control de calidad durante la construcción para asegurar que el proyecto se ejecute conforme a los planos, especificaciones y plazos acordados.
+                                </p>
+                                <p class="text-sm text-gray-500">
+                                    (Control de costes, gestión de equipos, certificaciones de obra.)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="group bg-secondary-dark p-4 rounded-lg">
+                            <div class="service-image-placeholder mb-6 rounded-md bg-[url('planolicencia.jpg')]" ></div>
+                            <div class="border-l-4 border-accent-gray pl-6">
+                                <h3 class="text-3xl font-light text-white mb-2">Consultoría Urbanística y Legal</h3>
+                                <p class="text-lg text-text-light mb-4">
+                                    Asesoramiento en normativa local, gestión de licencias de obra, permisos de actividad y tramitación ante organismos públicos en la Comunidad de Madrid.
+                                </p>
+                                <p class="text-sm text-gray-500">
+                                    (Certificados de habitabilidad, informes técnicos.)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="group bg-secondary-dark p-4 rounded-lg">
+                            <div class="service-image-placeholder mb-6 rounded-md bg-[url('planoestructural.jpg')]" ></div>
+                            <div class="border-l-4 border-accent-gray pl-6">
+                                <h3 class="text-3xl font-light text-white mb-2">Rehabilitación y Eficiencia Energética</h3>
+                                <p class="text-lg text-text-light mb-4">
+                                    Proyectos de rehabilitación de edificios existentes, enfocados en la mejora estructural y la optimización de la eficiencia energética. Certificados de Eficiencia Energética.
+                                </p>
+                                <p class="text-sm text-gray-500">
+                                    (Auditorías energéticas, integración de energías renovables.)
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section id="blog" class="page-section pt-10">
+                <div class="max-w-4xl mx-auto px-4 py-16">
+                    <h2 class="text-6xl font-light uppercase mb-12 border-b border-accent-gray pb-4">Blog | Noticias de Arquitectura</h2>
+                    
+                    <div class="space-y-10">
+                        
+                        <div class="blog-article-card transition duration-300 hover:bg-secondary-dark/50 p-4 -mx-4 rounded-lg cursor-pointer">
+                            <div class="blog-featured-image" style="background-image: url('ladrilloblog.png')"></div>
+
+                            <article class="border-l border-gray-700 pl-4 pb-4">
+                                <span class="text-xs text-accent-gray uppercase tracking-widest">25 OCT 2025 | TENDENCIAS</span>
+                                <h3 class="text-3xl font-medium text-white my-2">El Ladrillo Reinterpretado: Minimalismo Texturizado en Europa</h3>
+                                <p class="text-text-light">
+                                    Exploramos cómo los estudios escandinavos están utilizando el ladrillo como revestimiento primario, creando fachadas con patrones sutiles que aportan calidez al rigor minimalista. Un regreso a lo honesto y lo táctil.
+                                </p>
+                            </article>
+                        </div>
+
+                        <div class="blog-article-card transition duration-300 hover:bg-secondary-dark/50 p-4 -mx-4 rounded-lg cursor-pointer">
+                            <div class="blog-featured-image" style="background-image: url('bioclimaticablog.jpg')"></div>
+                            
+                            <article class="border-l border-gray-700 pl-4 pb-4">
+                                <span class="text-xs text-accent-gray uppercase tracking-widest">10 OCT 2025 | SOSTENIBILIDAD</span>
+                                <h3 class="text-3xl font-medium text-white my-2">Arquitectura Bioclimática: Más Allá de la Certificación Energética</h3>
+                                <p class="text-text-light">
+                                    Un análisis sobre los nuevos estándares de diseño que buscan la autosuficiencia energética, utilizando la orientación solar, la ventilación cruzada y la inercia térmica como principales herramientas de diseño.
+                                </p>
+                            </article>
+                        </div>
+
+                        <div class="blog-article-card transition duration-300 hover:bg-secondary-dark/50 p-4 -mx-4 rounded-lg cursor-pointer">
+                            <div class="blog-featured-image" style="background-image: url('plazamayorblog.png')"></div>
+                            
+                            <article class="border-l border-gray-700 pl-4 pb-4">
+                                <span class="text-xs text-accent-gray uppercase tracking-widest">01 SEP 2025 | MADRID</span>
+                                <h3 class="text-3xl font-medium text-white my-2">Los Desafíos de la Rehabilitación en el Centro Histórico de Madrid</h3>
+                                <p class="text-text-light">
+                                    Discutimos los retos técnicos y burocráticos que implica modernizar estructuras antiguas en zonas protegidas, manteniendo la identidad patrimonial mientras se optimiza la funcionalidad del siglo XXI.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="contact" class="page-section pt-10">
+                <div class="max-w-7xl mx-auto px-4 py-16">
+                    <h2 class="text-6xl font-light uppercase mb-12 border-b border-accent-gray pb-4">Contacto</h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        
+                        <div class="space-y-8">
+                            <h3 class="text-4xl font-light text-white mb-4">Cuentame de tu Proyecto</h3>
+                            
+                            <div class="space-y-4 text-text-light">
+                                <p>
+                                    <span class="text-accent-gray uppercase text-sm block">Oficina Principal (Madrid)</span>
+                                    Calle de Goya, 10, 28001 Madrid
+                                </p>
+                                <p>
+                                    <span class="text-accent-gray uppercase text-sm block">Teléfono</span>
+                                    +34 65 9334 339
+                                </p>
+                                <p>
+                                    <span class="text-accent-gray uppercase text-sm block">Email</span>
+                                    contacto@estudioarq.com
+                                </p>
+                                <p>
+                                    <span class="text-accent-gray uppercase text-sm block">Horario</span>
+                                    Lunes a Viernes: 9:00 - 18:00
+                                </p>
+                            </div>
+                            
+                            <div class="w-full h-80 border border-gray-700 bg-secondary-dark rounded-lg overflow-hidden">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.19069106096!2d-3.6934418846056335!3d40.423985479364965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4228965f903e67%3A0xf639a039f606822c!2sPuerta%20de%20Alcal%C3%A1!5e0!3m2!1sen!2ses!4v1631776856555!5m2!1sen!2ses" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+
+                        <div>
+                            <form id="contact-form" class="space-y-4 p-6 bg-secondary-dark rounded-lg border border-gray-800">
+                                
+                                <input type="text" id="name" placeholder="Nombre Completo" required 
+                                    class="w-full p-3 bg-primary-dark border border-gray-700 rounded-md text-text-light placeholder-accent-gray focus:ring-1 focus:ring-accent-gray focus:border-accent-gray transition duration-200">
+                                
+                                <input type="email" id="email" placeholder="Correo Electrónico" required 
+                                    class="w-full p-3 bg-primary-dark border border-gray-700 rounded-md text-text-light placeholder-accent-gray focus:ring-1 focus:ring-accent-gray focus:border-accent-gray transition duration-200">
+                                
+                                <input type="text" id="subject" placeholder="Asunto" required 
+                                    class="w-full p-3 bg-primary-dark border border-gray-700 rounded-md text-text-light placeholder-accent-gray focus:ring-1 focus:ring-accent-gray focus:border-accent-gray transition duration-200">
+                                
+                                <textarea id="message" rows="5" placeholder="Tu Mensaje o Consulta sobre el Proyecto" required 
+                                    class="w-full p-3 bg-primary-dark border border-gray-700 rounded-md text-text-light placeholder-accent-gray focus:ring-1 focus:ring-accent-gray focus:border-accent-gray transition duration-200 resize-none"></textarea>
+                                
+                                <button type="submit" 
+                                    class="w-full bg-accent-gray text-black uppercase font-semibold py-3 rounded-md hover:bg-white transition duration-300">
+                                    Enviar Mensaje
+                                </button>
+                                
+                                <div id="form-message" class="text-center mt-4 text-sm hidden"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="max-w-7xl mx-auto px-4 py-8 text-center text-xs text-accent-gray border-t border-gray-900 mt-12">
+            © 2025 Arq. Maria Fernanda Marval. Todos los derechos reservados.
+        </footer>
+
+    </div>
+
+    <script>
+        // Función para mostrar la sección correcta y ocultar las demás
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.page-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            // Ocultar todas las secciones
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Desactivar el estilo activo en todos los enlaces
+            navLinks.forEach(link => {
+                link.classList.remove('text-white', 'border-b-2', 'border-accent-gray');
+                link.classList.add('text-text-light');
+            });
+
+            // Mostrar la sección activa
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll al inicio de la página
+
+                // Activar el estilo en el enlace de navegación correspondiente
+                const activeLink = document.querySelector(`a[href="#${sectionId}"]`);
+                if (activeLink) {
+                    activeLink.classList.remove('text-text-light');
+                    activeLink.classList.add('text-white', 'border-b-2', 'border-accent-gray');
+                }
+            }
+        }
+
+        // Manejar el envío del formulario de Contacto
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const formMessage = document.getElementById('form-message');
+            
+            // Simulación de envío exitoso
+            formMessage.textContent = '¡Gracias por tu mensaje! Nos pondremos en contacto contigo pronto.';
+            formMessage.classList.remove('hidden', 'text-red-500');
+            formMessage.classList.add('text-green-500');
+            
+            // Limpiar el formulario después de un breve retraso
+            setTimeout(() => {
+                document.getElementById('contact-form').reset();
+            }, 3000);
+
+            // En un entorno real, aquí harías una llamada 'fetch' o 'XMLHttpRequest' para enviar los datos al servidor.
+        });
+
+        // Inicializar la página al cargar
+        window.onload = () => {
+            const hash = window.location.hash.substring(1) || 'home';
+            showSection(hash);
+        };
+        
+        // Manejar cambios de hash en la URL (navegación con el botón de atrás/adelante)
+        window.onhashchange = () => {
+            const hash = window.location.hash.substring(1) || 'home';
+            showSection(hash);
+        };
+    </script>
+</body>
+</html>
